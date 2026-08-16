@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Index Géomancie — Moteur de Décision</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #f4f1e8;
+    background:
+        radial-gradient(circle at 20% 10%, rgba(210,165,70,.12), transparent 25%),
+        radial-gradient(circle at 80% 90%, rgba(210,165,70,.08), transparent 25%),
+        #071522;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .08;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0,
+            transparent 18px,
+            #d7b86a 19px,
+            transparent 20px,
+            transparent 38px
+        );
+}
+
+.container {
+    width: min(900px, 94%);
+    margin: auto;
+    padding: 28px 0 60px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(28px, 7vw, 48px);
+    margin: 0 0 8px;
+}
+
+.subtitle {
+    color: #a9b9c8;
+    line-height: 1.5;
+}
+
+.card {
+    background: rgba(7, 25, 41, .94);
+    border: 1px solid rgba(212,181,102,.25);
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #b8c6d4;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    border-radius: 14px;
+    border: 1px solid #28435c;
+    background: #0d2338;
+    color: white;
+    font-size: 22px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #d7b86a;
+    box-shadow: 0 0 0 2px rgba(215,184,106,.12);
+}
+
+.code-help {
+    margin-top: 5px;
+    color: #71879b;
+    font-size: 12px;
+}
+
+.analyze {
+    width: 100%;
+    border: 0;
+    border-radius: 17px;
+    padding: 19px;
+    margin-top: 18px;
+    font-weight: bold;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(90deg, #32d69b, #4297f4);
+}
+
+.analyze:active {
+    transform: scale(.99);
+}
+
+.figure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px,1fr));
+    gap: 10px;
+}
+
+.figure {
+    border: 1px solid #24405a;
+    background: #0b2033;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.figure strong {
+    display: block;
+    color: #e7c873;
+}
+
+.figure small {
+    display: block;
+    color: #9fb1c2;
+    margin-top: 4px;
+}
+
+.verdict {
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 18px;
+    background: #0c2033;
+    border: 1px solid #29445e;
+}
+
+.verdict-title {
+    font-size: 15px;
+    color: #9fb0c1;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.winner {
+    font-size: clamp(30px, 8vw, 52px);
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.good {
+    color: #55dfa8;
+}
+
+.neutral {
+    color: #e4c56c;
+}
+
+.bad {
+    color: #ed7777;
+}
+
+.analysis-line {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    line-height: 1.5;
+}
+
+.analysis-line:last-child {
+    border-bottom: 0;
+}
+
+.rule {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.035);
+    margin-top: 9px;
+}
+
+footer {
+    text-align: center;
+    color: #667d91;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding-top: 18px;
+    }
+
+    .card {
+        padding: 17px;
+        border-radius: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>INDEX GÉOMANCIE</h1>
+    <div class="subtitle">
+        Moteur de décision — ʿIlm al-Raml<br>
+        M1 · M7 · M16
+    </div>
+</header>
+
+
+<!-- SAISIE -->
+<div class="card">
+
+<h2>Consultation</h2>
+
+<label for="teamA">Équipe A — Demandeur</label>
+<input id="teamA" type="text" placeholder="Nom de l'équipe A">
+
+<label for="teamB">Équipe B — Adversaire</label>
+<input id="teamB" type="text" placeholder="Nom de l'équipe B">
+
+
+<label for="m1">M1 — Figure du Demandeur</label>
+<input
+    id="m1"
+    type="text"
+    inputmode="numeric"
+    maxlength="4"
+    placeholder="Exemple : 1211"
+>
+<div class="code-help">
+    Code à 4 chiffres — uniquement 1 ou 2
+</div>
+
+
+<label for="m7">M7 — Figure de l'Adversaire</label>
+<input
+    id="m7"
+    type="text"
+   
